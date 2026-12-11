@@ -19,6 +19,9 @@ build/bench_batch: $(SOURCES) src/bench_batch.cpp | build
 
 check: build/test
 	./build/test
+	./build/test replay > build/replay-a.txt
+	./build/test replay > build/replay-b.txt
+	cmp build/replay-a.txt build/replay-b.txt
 
 bench: build/bench
 	./build/bench
